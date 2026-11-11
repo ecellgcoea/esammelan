@@ -4,3 +4,71 @@
 @utility font-orbitron {
   font-family: var(--font-orbitron);
 }
+
+.stagger-text {
+  display: inline-flex;
+}
+
+.stagger-text-character {
+  display: inline-block;
+  height: 1em;
+  overflow: hidden;
+  position: relative;
+  line-height: 1;
+}
+
+.stagger-text-stack {
+  display: block;
+  line-height: 1;
+  animation-delay: calc(-1 * var(--stagger-delay));
+  animation-duration: var(--stagger-cycle);
+  animation-iteration-count: infinite;
+  animation-timing-function: cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+.stagger-text-stack > span {
+  display: block;
+  height: 1em;
+  line-height: 1;
+}
+
+.stagger-text-up .stagger-text-stack {
+  animation-name: stagger-text-up;
+}
+
+.stagger-text-down .stagger-text-stack {
+  transform: translateY(-100%);
+  animation-name: stagger-text-down;
+}
+
+@keyframes stagger-text-up {
+  0%,
+  20%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50%,
+  70% {
+    transform: translateY(-100%);
+  }
+}
+
+@keyframes stagger-text-down {
+  0%,
+  20%,
+  100% {
+    transform: translateY(-100%);
+  }
+
+  50%,
+  70% {
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stagger-text-stack {
+    animation: none;
+  }
+}
