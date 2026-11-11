@@ -1,1 +1,6 @@
 @import "tailwindcss";
+
+
+@utility font-orbitron {
+  font-family: var(--font-orbitron);
+}

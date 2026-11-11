@@ -1,4 +1,5 @@
 import localFont from "next/font/local";
+import { Orbitron } from "next/font/google";
 import "./globals.css";
 
 const satoshi = localFont({
@@ -17,9 +18,15 @@ const satoshi = localFont({
   display: "swap",
 });
 
+const orbitron = Orbitron({
+  subsets: ["latin"],
+  variable: "--font-orbitron",
+  display: "swap",
+});
+
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={satoshi.className}>
+    <html lang="en" className={`${satoshi.className} ${orbitron.variable}`}>
       <body>{children}</body>
     </html>
   );
