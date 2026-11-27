@@ -1,6 +1,6 @@
 export default function Marquee() {
     return (
-        <div className="marquee my-8" aria-label="Radiate the cascade">
+        <div className="marquee mt-16 sm:my-8" aria-label="Radiate the cascade">
             <div className="marquee__track" aria-hidden="true">
                 {[0, 1].map((group) => (
                     <div className="marquee__group" key={group}>
