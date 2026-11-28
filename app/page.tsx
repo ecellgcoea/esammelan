@@ -2,6 +2,7 @@
 import Hero from "@/component/section/Hero";
 import About from "@/component/section/About";
 import Marquee from "@/component/ui/Marquee";
+import Event from "@/component/section/Event";
 import { motion, useInView } from "motion/react";
 import { useRef } from "react";
 export default function Home() {
@@ -21,6 +22,7 @@ export default function Home() {
       </motion.div>
       <Marquee />
       <About />
+      <Event />
     </div>
   )
 }
