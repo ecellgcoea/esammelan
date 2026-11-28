@@ -3,12 +3,15 @@ import Hero from "@/component/section/Hero";
 import About from "@/component/section/About";
 import Marquee from "@/component/ui/Marquee";
 import Event from "@/component/section/Event";
+import Speaker from "@/component/section/Speaker"
+import Gallery from "@/component/section/Gallery";
+import Contact from "@/component/section/Contact";
 import { motion, useInView } from "motion/react";
 import { useRef } from "react";
 export default function Home() {
   const ref = useRef(null);
   const isInView = useInView(ref, {
-    amount: 0.35,
+    amount: 0.75,
     margin: "0px",
   });
   return (
@@ -16,13 +19,16 @@ export default function Home() {
       <motion.div className="bg-neutral-800 "
       ref={ref}
       animate={{ padding: isInView ? 12 : 0 }}
-      transition={{ duration: 0.3, ease: "easeInOut" }}
+      transition={{ duration: 0.2, ease: "easeInOut" }}
       >
         <Hero /> 
       </motion.div>
       <Marquee />
       <About />
       <Event />
+      <Gallery />
+      <Speaker />
+      <Contact />
     </div>
   )
 }

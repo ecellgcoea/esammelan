@@ -41,9 +41,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         root
         options={{
           syncTouch: true,
-          touchMultiplier: 1.65, // swipe sensitivity
+          touchMultiplier: 1.1, // swipe sensitivity
           syncTouchLerp: 0.075, // how smoothly touch motion settles
-          touchInertiaExponent: 1.8, // how quickly momentum fades
+          touchInertiaExponent: 1.75, // how quickly momentum fades
         }}
       >
         <body>{children}</body>

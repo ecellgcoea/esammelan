@@ -84,7 +84,7 @@ export default function Event() {
           <span>The Lineup</span>
         </div>
         <h2 className="text-3xl font-bold tracking-tight text-neutral-100 sm:text-5xl">
-          Events at E-Sammelan
+          Events at <span className="bg-linear-to-r from-[#8b0000] via-[#c4503f] to-[#fbb08a] bg-clip-text text-transparent font-fs">E-SAMMELAN</span>
         </h2>
         <p className="mx-auto mt-4 max-w-2xl text-sm leading-relaxed text-neutral-400 sm:text-lg">
           Compete, create, pitch, and trade across experiences built to challenge your ideas and celebrate your ambition.

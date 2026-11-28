@@ -46,28 +46,40 @@ export default function About() {
   }, [prefersReducedMotion, selectedImage]);
 
   return (
-    <div className="flex min-h-screen flex-col justify-center bg-linear-180 from-neutral-950 via-neutral-950 to-black px-4 py-12 sm:px-8 sm:py-16">
-      <div className="mx-auto w-full max-w-6xl">
-
+    <div className="relative isolate flex min-h-screen flex-col justify-center overflow-hidden bg-linear-180 from-neutral-950 via-neutral-950 to-black px-4 py-12 sm:px-8 sm:py-16">
+      <video
+        aria-hidden="true"
+        autoPlay
+        loop
+        muted
+        playsInline
+        preload="metadata"
+        className="pointer-events-none absolute inset-0 z-0 size-full object-cover opacity-100 sm:opacity-70 motion-reduce:hidden"
+      >
+        <source src="/bg/about.webm" type="video/webm" />
+      </video>
+      <div
+        aria-hidden="true"
+        className="absolute inset-0 z-0 bg-neutral-950/55"
+      />
+      <div className="relative z-10 mx-auto w-full max-w-6xl">
         <div className="mx-auto mb-8 flex max-w-4xl flex-col items-center justify-center gap-8 text-center sm:mb-10 sm:gap-5">
+          <div className="mb-4 inline-flex items-center gap-3 rounded-full border border-neutral-800 bg-neutral-900/80 px-4 py-2 text-sm text-neutral-200">
+            <SparkleIcon
+              size={18}
+              weight="fill"
+              className="text-red-400"
+              aria-hidden="true"
+            />
+            <span className="h-4 w-px bg-neutral-700" aria-hidden="true" />
+            <span>About</span>
+          </div>
 
-        <div className="mb-4 inline-flex items-center gap-3 rounded-full border border-neutral-800 bg-neutral-900/80 px-4 py-2 text-sm text-neutral-200">
-          <SparkleIcon
-            size={18}
-            weight="fill"
-            className="text-red-400"
-            aria-hidden="true"
-          />
-          <span className="h-4 w-px bg-neutral-700" aria-hidden="true" />
-          <span>About</span>
-        </div>
-
-
-          <h1 className="text-5xl sm:text-6xl text-pretty font-bold text-neutral-100 tracking-tight">
+          <h1 className="text-5xl font-bold tracking-tight text-neutral-100 text-pretty sm:text-6xl">
             Inside{" "}
-            <span className="bg-linear-to-r from-[#8b0000] via-[#c4503f] to-[#fbb08a] bg-clip-text text-transparent  font-fs whitespace-nowrap">
+            <span className="bg-linear-to-r from-[#8b0000] via-[#c4503f] to-[#fbb08a] bg-clip-text font-fs text-transparent whitespace-nowrap">
               E-sammelan
-            </span>{" "}
+            </span>
           </h1>
           <h1 className="text-xl text-balance">
             <span className="text-neutral-300 font-semibold">
