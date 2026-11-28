@@ -18,7 +18,7 @@ const experiences = [
     highlight: "Play to win",
     tags: ["Gaming", "Competition"],
     icon: GameControllerIcon,
-    image: "/compete.jpeg",
+    image: "/events/compete.jpeg",
     imageAlt: "Students taking part in a competition",
   },
   {
@@ -40,7 +40,7 @@ const experiences = [
     highlight: "Pitch your idea",
     tags: ["Startups", "Pitch"],
     icon: RocketLaunchIcon,
-    image: "/inspired.jpeg",
+    image: "/events/inspired.jpeg",
     imageAlt: "A speaker presenting on stage at E-Sammelan",
   },
   {
@@ -51,7 +51,7 @@ const experiences = [
     highlight: "Trade smart",
     tags: ["Trading", "Market strategy"],
     icon: ChartLineUpIcon,
-    image: "/experience.jpeg",
+    image: "/events/experience.jpeg",
     imageAlt: "Students taking part in an E-Sammelan activity",
   },
   {
@@ -62,7 +62,7 @@ const experiences = [
     highlight: "Build your team",
     tags: ["Auction", "Team building"],
     icon: GavelIcon,
-    image: "/compete.jpeg",
+    image: "/events/compete.jpeg",
     imageAlt: "Students competing in an E-Sammelan event",
   },
 ];
@@ -84,10 +84,14 @@ export default function Event() {
           <span>The Lineup</span>
         </div>
         <h2 className="text-3xl font-bold tracking-tight text-neutral-100 sm:text-5xl">
-          Events at <span className="bg-linear-to-r from-[#8b0000] via-[#c4503f] to-[#fbb08a] bg-clip-text text-transparent font-fs">E-SAMMELAN</span>
+          Events at{" "}
+          <span className="bg-linear-to-r from-[#8b0000] via-[#c4503f] to-[#fbb08a] bg-clip-text text-transparent font-fs">
+            E-SAMMELAN
+          </span>
         </h2>
         <p className="mx-auto mt-4 max-w-2xl text-sm leading-relaxed text-neutral-400 sm:text-lg">
-          Compete, create, pitch, and trade across experiences built to challenge your ideas and celebrate your ambition.
+          Compete, create, pitch, and trade across experiences built to
+          challenge your ideas and celebrate your ambition.
         </p>
         <nav
           aria-label="Jump to an event"
