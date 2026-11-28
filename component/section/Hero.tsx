@@ -37,7 +37,7 @@ export default function Hero() {
             E-CELL GCOEA PRESENTS
           </h1>
 
-          <h1 className="bg-linear-to-r from-[#8b0000] via-[#c4503f] to-[#fbb08a] bg-clip-text text-center text-[10.5dvw] font-bold uppercase leading-none tracking-tighter text-transparent font-orbitron">
+          <h1 className="bg-linear-to-r from-[#8b0000] via-[#c4503f] to-[#fbb08a] bg-clip-text text-center text-[10.5dvw] font-bold uppercase leading-none tracking-wide text-transparent font-fs">
             ESAMMELAN'26
           </h1>
 
@@ -47,7 +47,7 @@ export default function Hero() {
             from across the region.
           </h1>
 
-          <button className="px-3 py-1 mt-8 bg-red-500 text-neutral-900 tracking-tight font-semibold text-lg ">
+          <button className="rounded-xl px-3 py-1 mt-8 bg-red-500 text-neutral-900 tracking-tight font-semibold text-lg ">
             View Events
           </button>
         </div>
@@ -62,7 +62,7 @@ export default function Hero() {
             <CaretDownIcon size={32} />
           </p>
           <div className="text-right">
-            <p>20th December 2026</p>
+            <p className="text-neutral-200 text-xl">20th December 2026</p>
             <p>GCoEA, Amravati</p>
           </div>
         </div>

@@ -17,9 +17,9 @@ export default function Navbar() {
           </li>
         </ul>
       </div>
-      <div className="text-xl font-black tracking-tighter text-neutral-200 font-orbitron">
+      <div className="text-xl font-black tracking-wider text-neutral-200 font-fs">
         ESAMMELAN
-        </div>
+      </div>
       <div>
         <ul className="flex flex-row sm:gap-4 items-center">
           <li className="hidden sm:block text-red-500 tracking-tight font-normal underline underline-offset-4">

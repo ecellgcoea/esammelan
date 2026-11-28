@@ -5,6 +5,10 @@
   font-family: var(--font-orbitron);
 }
 
+@utility font-fs {
+  font-family: var(--font-fs);
+}
+
 .stagger-text {
   display: inline-flex;
 }

@@ -19,6 +19,12 @@ const satoshi = localFont({
   display: "swap",
 });
 
+const fasterStroker = localFont({
+  src: "./fonts/Faster-Stroker.otf",
+  variable: "--font-fs",
+  display: "swap",
+});
+
 const orbitron = Orbitron({
   subsets: ["latin"],
   variable: "--font-orbitron",
@@ -27,7 +33,10 @@ const orbitron = Orbitron({
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${satoshi.className} ${orbitron.variable}`}>
+    <html
+      lang="en"
+      className={`${satoshi.className} ${fasterStroker.variable} ${orbitron.variable}`}
+    >
       <ReactLenis
         root
         options={{
