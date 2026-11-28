@@ -3,17 +3,32 @@
 import Image from "next/image";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { useEffect, useState } from "react";
-
+import ScrambleText from "@/component/ui/Scramble";
 const imageOptions = {
-  complete: { label: "Complete", src: "/compete.jpeg" },
-  experience: { label: "Experience", src: "/experince.jpeg" },
-  inspired: { label: "Get inspired", src: "/inspired.jpeg" },
+  compete: {
+    label: "Compete",
+    description:
+      "Put your strategy to the test, take on challenges, and enjoy the thrill of friendly competition.",
+    src: "/compete.jpeg",
+  },
+  experience: {
+    label: "Experience",
+    description:
+      "Explore interactive activities, connect with new people, and make every moment count.",
+    src: "/experience.jpeg",
+  },
+  inspired: {
+    label: "Get Inspired",
+    description:
+      "Hear fresh perspectives from speakers and leave with ideas that stay with you.",
+    src: "/inspired.jpeg",
+  },
 } as const;
-const imageOptionIds = ["complete", "experience", "inspired"] as const;
+const imageOptionIds = ["compete", "experience", "inspired"] as const;
 
 export default function About() {
   const [selectedImage, setSelectedImage] =
-    useState<(typeof imageOptionIds)[number]>("complete");
+    useState<(typeof imageOptionIds)[number]>("compete");
   const prefersReducedMotion = useReducedMotion();
   const activeImage = imageOptions[selectedImage];
 
@@ -31,11 +46,11 @@ export default function About() {
   }, [prefersReducedMotion, selectedImage]);
 
   return (
-    <div className="flex min-h-screen flex-col justify-center bg-neutral-950 px-4 py-12 sm:px-8 sm:py-16">
+    <div className="flex min-h-screen flex-col justify-center bg-linear-180 from-neutral-950 via-neutral-950 to-black px-4 py-12 sm:px-8 sm:py-16">
       <div className="mx-auto w-full max-w-6xl">
-        <div className="mx-auto mb-8 flex max-w-4xl flex-col items-center justify-center gap-4 text-center sm:mb-10 sm:gap-5">
-          <h1 className="text-5xl sm:text-6xl text-balance font-bold text-neutral-100 tracking-tight">
-            Welcome to <span className="text-red-500 underline font-orbitron">E-sammelan</span>{" "}
+        <div className="mx-auto mb-8 flex max-w-4xl flex-col items-center justify-center gap-8 text-center sm:mb-10 sm:gap-5">
+          <h1 className="text-5xl sm:text-6xl text-pretty font-bold text-neutral-100 tracking-tight">
+            Inside <span className="bg-linear-to-r from-[#8b0000] via-[#c4503f] to-[#fbb08a] bg-clip-text text-transparent underline font-orbitron whitespace-nowrap">E-sammelan</span>{" "}
           </h1>
           <h1 className="text-xl text-balance">
             <span className="text-neutral-300 font-semibold">
@@ -103,11 +118,18 @@ export default function About() {
                   fill
                   sizes="(max-width: 640px) 100vw, 672px"
                   className="object-cover border-5 sm:border-10 border-neutral-800"
+                  loading="eager"
                 />
+                <div className="absolute inset-x-0 bottom-0 bg-linear-to-t from-neutral-950/95 via-neutral-950/70 to-transparent px-4 pb-4 pt-8 text-left sm:px-6 sm:pb-6 sm:pt-10">
+                  <p className="max-w-xl text-xs leading-relaxed text-neutral-200 sm:text-sm">
+                    {activeImage.description}
+                  </p>
+                </div>
               </motion.div>
             </AnimatePresence>
           </div>
         </div>
+    
       </div>
     </div>
   );

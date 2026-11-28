@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { ArrowUpRightIcon } from "@phosphor-icons/react";
 
 export default function Navbar() {
   return (
@@ -25,7 +26,12 @@ export default function Navbar() {
             <Link href="/brochure">Brochure</Link>
           </li>
           <li className="text-neutral-900 tracking-tight font-semibold text-lg rounded-sm">
-            <button className="px-2 bg-red-500">Register Now</button>
+            <button className="flex items-center gap-1 px-2 py-1 bg-red-500 rounded-lg">
+              Register Now
+              <span className="flex items-center justify-center bg-white rounded-sm">
+                <ArrowUpRightIcon size={18} />
+              </span>
+            </button>
           </li>
         </ul>
       </div>

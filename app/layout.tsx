@@ -2,7 +2,7 @@ import localFont from "next/font/local";
 import { Orbitron } from "next/font/google";
 import "./globals.css";
 import lenis, { ReactLenis } from "lenis/react";
-import "lenis/dist/lenis.css"
+import "lenis/dist/lenis.css";
 const satoshi = localFont({
   src: [
     {
@@ -28,8 +28,16 @@ const orbitron = Orbitron({
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en" className={`${satoshi.className} ${orbitron.variable}`}>
-      <ReactLenis root>
-      <body>{children}</body>
+      <ReactLenis
+        root
+        options={{
+          syncTouch: true,
+          touchMultiplier: 1.65, // swipe sensitivity
+          syncTouchLerp: 0.075, // how smoothly touch motion settles
+          touchInertiaExponent: 1.8, // how quickly momentum fades
+        }}
+      >
+        <body>{children}</body>
       </ReactLenis>
     </html>
   );
