@@ -6,6 +6,7 @@ import Event from "@/component/section/Event";
 import Speaker from "@/component/section/Speaker"
 import Gallery from "@/component/section/Gallery";
 import Contact from "@/component/section/Contact";
+import Footer from "@/component/section/Footer";
 import Afterabout from "@/component/section/Afterabout";
 import { motion, useInView } from "motion/react";
 import { useRef } from "react";
@@ -31,6 +32,7 @@ export default function Home() {
       <Gallery />
       <Speaker />
       <Contact />
+      <Footer />
     </div>
   )
 }
