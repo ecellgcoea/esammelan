@@ -67,8 +67,6 @@ const experiences = [
   },
 ];
 
-const enableCardStacking = true;
-
 export default function Event() {
   return (
     <section className="bg-[#040404] pb-16 sm:pb-24 relative">
@@ -124,10 +122,8 @@ export default function Event() {
             <article
               id={experience.id}
               key={experience.title}
-              className={`event-card-border group scroll-mt-24 overflow-hidden text-neutral-100 shadow-[0_20px_70px_rgba(0,0,0,0.35)] sm:scroll-mt-28 ${
-                enableCardStacking ? "sticky top-16 sm:top-20" : ""
-              }`}
-              style={enableCardStacking ? { zIndex: index + 1 } : undefined}
+              className="event-card event-card-border group sticky top-16 scroll-mt-24 overflow-hidden text-neutral-100 shadow-[0_20px_70px_rgba(0,0,0,0.35)] sm:top-20 sm:scroll-mt-28"
+              style={{ zIndex: index + 1 }}
             >
               <div className="grid md:grid-cols-2">
                 <div

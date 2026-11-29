@@ -85,6 +85,14 @@
   opacity: 0.3;
 }
 
+.event-card {
+  animation: none;
+}
+
+.event-card::before {
+  content: none;
+}
+
 @keyframes event-border-flow {
   to {
     --event-border-angle: 360deg;
