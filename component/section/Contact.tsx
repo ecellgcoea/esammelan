@@ -1,10 +1,11 @@
 import {
-  ArrowUpRightIcon,
+  ArrowRightIcon,
   EnvelopeSimpleIcon,
   FacebookLogoIcon,
   InstagramLogoIcon,
   LinkedinLogoIcon,
   MapPinIcon,
+  ShareNetworkIcon,
   YoutubeLogoIcon,
 } from "@phosphor-icons/react";
 
@@ -15,9 +16,9 @@ const socialLinks = [
     icon: InstagramLogoIcon,
   },
   {
-    name: "Facebook",
-    href: "https://www.facebook.com/ecellgcoea/",
-    icon: FacebookLogoIcon,
+    name: "YouTube",
+    href: "https://www.youtube.com/@e-cellgcoea",
+    icon: YoutubeLogoIcon,
   },
   {
     name: "LinkedIn",
@@ -25,138 +26,124 @@ const socialLinks = [
     icon: LinkedinLogoIcon,
   },
   {
-    name: "Email",
-    href: "mailto:ecell@gcoea.ac.in",
-    icon: EnvelopeSimpleIcon,
-  },
-  {
-    name: "YouTube",
-    href: "https://www.youtube.com/@e-cellgcoea",
-    icon: YoutubeLogoIcon,
+    name: "Facebook",
+    href: "https://www.facebook.com/ecellgcoea/",
+    icon: FacebookLogoIcon,
   },
 ];
 
+const cardClassName =
+  "min-h-[350px] rounded-lg  bg-[#101010] p-8 sm:p-9";
+const iconTileClassName =
+  "flex size-11 shrink-0 items-center justify-center rounded-md border border-[#5a1c24] bg-[#2a1012] text-[#d66b61]";
+const actionClassName =
+  "mt-6 flex w-fit items-center gap-2 text-lg font-medium text-[#d66b61] transition-colors hover:text-[#f08a7f] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#d66b61]";
+
 export default function Contact() {
   return (
-    <footer
+    <section
       id="contact"
-      className="relative overflow-hidden border-t border-neutral-800 bg-[#040404] text-neutral-100"
+      className="relative isolate overflow-hidden bg-[#0d0d0d] px-5 py-16 text-neutral-100 sm:px-8 sm:py-20"
     >
-      <div className="relative mx-auto max-w-7xl px-5 sm:px-8">
-        <div className="grid divide-y divide-neutral-800 md:grid-cols-[1.15fr_0.9fr_1fr] md:divide-x md:divide-y-0">
-          <div className="py-9 md:pr-8 md:py-12">
-            <p className="font-fs text-4xl tracking-wide text-white sm:text-5xl">
-              E-SAMMELAN
-            </p>
-            <p className="mt-4 max-w-sm text-base leading-relaxed text-neutral-400">
-              Ideas grow when people come together. Join us in building a
-              community that learns, creates, and moves entrepreneurship
-              forward.
-            </p>
-          </div>
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute left-1/2 top-0 z-0 h-[28rem] w-[56rem] max-w-full -translate-x-1/2 rounded-full bg-red-800/20 blur-[120px]"
+      />
+      <div className="relative z-10 mx-auto max-w-6xl">
+        <header className="mx-auto max-w-4xl text-center">
+          <h2 className="text-4xl font-semibold tracking-tight text-red-500 sm:text-5xl">
+            Reach us
+          </h2>
+          <p className="mt-5 text-lg leading-relaxed text-neutral-400 sm:text-xl">
+            From questions to collaborations, we&apos;d love to hear from you.
+            Reach out to the E-Cell GCOEA team and stay connected with
+            E-Sammelan&apos;26.
+          </p>
+        </header>
 
-          <div className="py-9 md:px-8 md:py-12">
-            <h2 className="text-base font-semibold uppercase tracking-[0.18em] text-neutral-300">
-              Stay connected
-            </h2>
-            <ul className="mt-4 space-y-3">
+        <div className="mt-12 grid gap-5 md:grid-cols-3">
+          <article className={cardClassName}>
+            <div className="flex items-center gap-3">
+              <span className={iconTileClassName}>
+                <EnvelopeSimpleIcon size={28} weight="fill" aria-hidden="true" />
+              </span>
+              <h3 className="text-2xl font-semibold text-white">Email</h3>
+            </div>
+            <p className="mt-6 text-lg leading-relaxed text-neutral-400">
+              Have a question or want to work together? Drop us an email and
+              we&apos;ll get back to you.
+            </p>
+            <a
+              href="mailto:ecell@gcoea.ac.in"
+              className="mt-4 inline-block text-lg text-white transition-colors hover:text-[#f08a7f] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#d66b61]"
+            >
+              ecell@gcoea.ac.in
+            </a>
+            <a href="mailto:ecell@gcoea.ac.in" className={actionClassName}>
+              Send a mail
+              <ArrowRightIcon size={20} aria-hidden="true" />
+            </a>
+          </article>
+
+          <article className={cardClassName}>
+            <div className="flex items-center gap-3">
+              <span className={iconTileClassName}>
+                <ShareNetworkIcon size={27} weight="fill" aria-hidden="true" />
+              </span>
+              <h3 className="text-2xl font-semibold text-white">Social</h3>
+            </div>
+            <p className="mt-6 text-lg leading-relaxed text-neutral-400">
+              Stay connected and see what we&apos;re working on. Follow us
+              across our social channels.
+            </p>
+            <ul className="mt-7 flex flex-wrap items-center gap-4">
               {socialLinks.map(({ name, href, icon: Icon }) => (
                 <li key={name}>
                   <a
                     href={href}
-                    target={name === "Email" ? undefined : "_blank"}
-                    rel={name === "Email" ? undefined : "noreferrer"}
-                    className="inline-flex items-center gap-3 text-base text-neutral-400 transition-colors hover:text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-red-400"
+                    target="_blank"
+                    rel="noreferrer"
+                    aria-label={name}
+                    title={name}
+                    className="text-neutral-400 transition-colors hover:text-[#f08a7f] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#d66b61]"
                   >
-                    <Icon
-                      size={19}
-                      weight="regular"
-                      className="text-neutral-500"
-                      aria-hidden="true"
-                    />
-                    {name}
+                    <Icon size={32} weight="fill" aria-hidden="true" />
                   </a>
                 </li>
               ))}
             </ul>
-          </div>
+          </article>
 
-          <div className="py-9 md:pl-8 md:py-12">
-            <h2 className="text-base font-semibold uppercase tracking-[0.18em] text-neutral-300">
-              The gathering
-            </h2>
-            <p className="mt-4 max-w-sm text-base leading-relaxed text-neutral-400">
-              A space for curious minds to meet, share ideas, and explore
-              entrepreneurship together.
-            </p>
-            <p className="mt-5 text-base font-medium text-neutral-200">
-              E-Cell, Government College of Engineering, Amravati
-            </p>
-          </div>
-        </div>
-
-        <div className="grid border-t border-neutral-800 sm:grid-cols-3 sm:divide-x sm:divide-neutral-800">
-          <a
-            href="mailto:ecell@gcoea.ac.in"
-            className="flex min-h-24 items-center gap-3 border-b border-neutral-800 py-5 text-base transition-colors hover:text-white sm:border-b-0 sm:px-6 sm:first:pl-0"
-          >
-            <EnvelopeSimpleIcon
-              size={20}
-              weight="regular"
-              className="shrink-0 text-neutral-500"
-              aria-hidden="true"
-            />
-            <span>
-              <span className="block text-sm text-neutral-500">Email</span>
-              <span className="mt-1 block text-neutral-200">
-                ecell@gcoea.ac.in
+          <article className={cardClassName}>
+            <div className="flex items-center gap-3">
+              <span className={iconTileClassName}>
+                <MapPinIcon size={27} weight="fill" aria-hidden="true" />
               </span>
-            </span>
-          </a>
-          <a
-            href="https://ecell.gcoea.ac.in/"
-            target="_blank"
-            rel="noreferrer"
-            className="flex min-h-24 items-center gap-3 border-b border-neutral-800 py-5 text-base transition-colors hover:text-white sm:border-b-0 sm:px-6"
-          >
-            <ArrowUpRightIcon
-              size={20}
-              weight="regular"
-              className="shrink-0 text-neutral-500"
-              aria-hidden="true"
-            />
-            <span>
-              <span className="block text-sm text-neutral-500">Website</span>
-              <span className="mt-1 block text-neutral-200">
-                E-Cell GCOEA
-              </span>
-            </span>
-          </a>
-          <div className="flex min-h-24 items-center gap-3 py-5 text-base sm:px-6">
-            <MapPinIcon
-              size={20}
-              weight="regular"
-              className="shrink-0 text-neutral-500"
-              aria-hidden="true"
-            />
-            <span>
-              <span className="block text-sm text-neutral-500">Visit</span>
-              <address className="mt-1 not-italic leading-relaxed text-neutral-200">
-                Government College of Engineering
-                <br />
-                VMV Road, Kathora, Amravati 444604
-                <br />
-                Maharashtra, India
-              </address>
-            </span>
-          </div>
-        </div>
-
-        <div className="flex flex-col gap-2 border-t border-neutral-800 py-5 text-sm text-neutral-500 sm:flex-row sm:items-center sm:justify-between">
-          <p>© 2026 E-Sammelan. All rights reserved.</p>
-          <p>An initiative by E-Cell GCOEA</p>
+              <h3 className="text-2xl font-semibold text-white">Location</h3>
+            </div>
+            <p className="mt-6 text-lg leading-relaxed text-neutral-400">
+              Come visit us or find us on the map. We&apos;d love to have you
+              stop by.
+            </p>
+            <address className="mt-4 text-base leading-relaxed text-neutral-300 not-italic">
+              Government College of Engineering
+              <br />
+              VMV Road, Kathora, Amravati 444604
+              <br />
+              Maharashtra, India
+            </address>
+            <a
+              href="https://maps.google.com/?q=Government+College+of+Engineering,+Amravati"
+              target="_blank"
+              rel="noreferrer"
+              className={actionClassName}
+            >
+              Open maps
+              <ArrowRightIcon size={20} aria-hidden="true" />
+            </a>
+          </article>
         </div>
       </div>
-    </footer>
+    </section>
   );
 }
