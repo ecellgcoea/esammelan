@@ -18,7 +18,7 @@ const experiences = [
     highlight: "Play to win",
     tags: ["Gaming", "Competition"],
     icon: GameControllerIcon,
-    image: "/events/compete.jpeg",
+    image: "/events/gamingarena.webp",
     imageAlt: "Students taking part in a competition",
   },
   {
@@ -29,7 +29,7 @@ const experiences = [
     highlight: "Think strategically",
     tags: ["Strategy", "Case challenge"],
     icon: StrategyIcon,
-    image: "/mainEdited.jpeg",
+    image: "/events/ignitecase.webp",
     imageAlt: "Participants at the E-Sammelan entrepreneurship summit",
   },
   {
@@ -40,7 +40,7 @@ const experiences = [
     highlight: "Pitch your idea",
     tags: ["Startups", "Pitch"],
     icon: RocketLaunchIcon,
-    image: "/events/inspired.jpeg",
+    image: "/events/startupexpo.webp",
     imageAlt: "A speaker presenting on stage at E-Sammelan",
   },
   {
@@ -51,7 +51,7 @@ const experiences = [
     highlight: "Trade smart",
     tags: ["Trading", "Market strategy"],
     icon: ChartLineUpIcon,
-    image: "/events/experience.jpeg",
+    image: "/events/tradeverse.webp",
     imageAlt: "Students taking part in an E-Sammelan activity",
   },
   {
@@ -62,7 +62,7 @@ const experiences = [
     highlight: "Build your team",
     tags: ["Auction", "Team building"],
     icon: GavelIcon,
-    image: "/events/compete.jpeg",
+    image: "/events/iplauction.webp",
     imageAlt: "Students competing in an E-Sammelan event",
   },
 ];

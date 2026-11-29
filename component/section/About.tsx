@@ -9,19 +9,19 @@ const imageOptions = {
     label: "Compete",
     description:
       "Put your strategy to the test, take on challenges, and enjoy the thrill of friendly competition.",
-    src: "/events/compete.jpeg",
+    src: "/about/compete.webp",
   },
   experience: {
     label: "Experience",
     description:
       "Explore interactive activities, connect with new people, and make every moment count.",
-    src: "/events/experience.jpeg",
+    src: "/about/experience.webp",
   },
   inspired: {
     label: "Get Inspired",
     description:
       "Hear fresh perspectives from speakers and leave with ideas that stay with you.",
-    src: "/events/inspired.jpeg",
+    src: "/about/inspired.webp",
   },
 } as const;
 const imageOptionIds = ["compete", "experience", "inspired"] as const;
