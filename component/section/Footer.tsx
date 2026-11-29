@@ -144,7 +144,7 @@ export default function Footer() {
 
       <div
         aria-hidden="true"
-        className="pointer-events-none select-none bg-linear-to-b from-white/60 via-white/25 to-transparent bg-clip-text text-center text-[clamp(4rem,15vw,14rem)] font-bold leading-[0.8] tracking-[-0.07em] text-transparent whitespace-nowrap"
+        className="pointer-events-none select-none bg-linear-to-b from-white/60 via-white/25 to-transparent bg-clip-text text-center text-[clamp(4rem,15vw,14rem)] font-black leading-[0.8] tracking-[-0.07em] text-transparent whitespace-nowrap"
       >
         ESAMMELAN&apos;26
       </div>

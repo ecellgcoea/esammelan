@@ -33,7 +33,7 @@ export default function Hero() {
       >
         {/* Upper div: fills the free space, centers its content */}
         <div className="flex flex-col flex-1 items-center  justify-center ">
-          <h1 className="text-sm tracking-widest font-normal text-red-200 px-[18px] py-[4px]  border border-red-600 bg-neutral-400/10 rounded-xs mb-8 sm:mb-4">
+          <h1 className="event-card-border relative mb-8 inline-flex px-[18px] py-[4px] text-sm font-normal tracking-widest text-red-200 sm:mb-4">
             E-CELL GCOEA PRESENTS
           </h1>
 

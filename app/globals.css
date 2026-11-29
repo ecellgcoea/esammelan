@@ -9,6 +9,30 @@
   font-family: var(--font-fs);
 }
 
+.contact-card {
+  position: relative;
+  isolation: isolate;
+  border: 1px solid #292929;
+}
+
+.contact-card::before {
+  position: absolute;
+  z-index: 1;
+  inset: -1px;
+  border-radius: inherit;
+  background:
+    linear-gradient(#f5f5f5 0 0) left top / 18px 2px no-repeat,
+    linear-gradient(#f5f5f5 0 0) left top / 2px 18px no-repeat,
+    linear-gradient(#f5f5f5 0 0) right top / 18px 2px no-repeat,
+    linear-gradient(#f5f5f5 0 0) right top / 2px 18px no-repeat,
+    linear-gradient(#f5f5f5 0 0) left bottom / 18px 2px no-repeat,
+    linear-gradient(#f5f5f5 0 0) left bottom / 2px 18px no-repeat,
+    linear-gradient(#f5f5f5 0 0) right bottom / 18px 2px no-repeat,
+    linear-gradient(#f5f5f5 0 0) right bottom / 2px 18px no-repeat;
+  content: "";
+  pointer-events: none;
+}
+
 .gallery-scrollbar {
   -ms-overflow-style: none;
   scrollbar-width: none;
@@ -22,6 +46,49 @@
   syntax: "<angle>";
   inherits: false;
   initial-value: 0deg;
+}
+
+@property --event-border-angle {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
+}
+
+.event-card-border {
+  --event-border-angle: 0deg;
+  --event-border-gradient: conic-gradient(
+    from var(--event-border-angle),
+    #28232e 0deg 290deg,
+    #625a70 310deg,
+    #fff4d8 326deg,
+    #d8c7ff 338deg,
+    #594765 350deg,
+    #28232e 360deg
+  );
+  isolation: isolate;
+  border: 1.5px solid transparent;
+  border-radius: 1rem;
+  background:
+    linear-gradient(#09090b, #09090b) padding-box,
+    var(--event-border-gradient) border-box;
+  animation: event-border-flow 8s linear infinite;
+}
+
+.event-card-border::before {
+  position: absolute;
+  z-index: -1;
+  inset: -4px;
+  border-radius: inherit;
+  background: var(--event-border-gradient);
+  content: "";
+  filter: blur(9px);
+  opacity: 0.3;
+}
+
+@keyframes event-border-flow {
+  to {
+    --event-border-angle: 360deg;
+  }
 }
 
 .speaker-card-border {
@@ -124,6 +191,10 @@
 
 @media (prefers-reduced-motion: reduce) {
   .stagger-text-stack {
+    animation: none;
+  }
+
+  .event-card-border {
     animation: none;
   }
 

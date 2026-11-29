@@ -120,7 +120,7 @@ export default function About() {
           </div>
         </div>
         <div className="flex h-full flex-row items-center justify-center">
-          <div className="relative aspect-video w-full max-w-sm overflow-hidden rounded-sm sm:max-w-2xl">
+          <div className="relative aspect-video w-full max-w-sm overflow-hidden  sm:max-w-2xl">
             <AnimatePresence mode="sync">
               <motion.div
                 key={selectedImage}
@@ -146,7 +146,7 @@ export default function About() {
                   alt={activeImage.label}
                   fill
                   sizes="(max-width: 640px) 100vw, 672px"
-                  className="object-cover border-5 sm:border-10 border-neutral-800"
+                  className="object-cover"
                   loading="eager"
                 />
                 <div className="absolute inset-x-0 bottom-0 bg-linear-to-t from-neutral-950/95 via-neutral-950/70 to-transparent px-4 pb-4 pt-8 text-left sm:px-6 sm:pb-6 sm:pt-10">

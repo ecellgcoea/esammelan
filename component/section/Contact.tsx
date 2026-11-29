@@ -33,7 +33,7 @@ const socialLinks = [
 ];
 
 const cardClassName =
-  "min-h-[350px] rounded-lg  bg-[#101010] p-8 sm:p-9";
+  "contact-card min-h-[350px] bg-[#101010] p-8 sm:p-9";
 const iconTileClassName =
   "flex size-11 shrink-0 items-center justify-center rounded-md border border-[#5a1c24] bg-[#2a1012] text-[#d66b61]";
 const actionClassName =
