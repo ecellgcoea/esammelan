@@ -45,6 +45,7 @@ export default function Speaker() {
             fill
             sizes="(max-width: 768px) 90vw, 40vw"
             className="object-contain"
+            loading="eager"
           />
         </div>
       </div>

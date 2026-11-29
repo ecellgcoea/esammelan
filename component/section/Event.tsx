@@ -71,8 +71,10 @@ const enableCardStacking = true;
 
 export default function Event() {
   return (
-    <section className="bg-[#040404] pb-16 sm:pb-24">
-      <div className="mx-auto w-full max-w-6xl px-4 pt-12 text-center sm:px-8 sm:pt-16">
+    <section className="bg-[#040404] pb-16 sm:pb-24 relative">
+      <div className="pointer-events-none absolute inset-0 bg-[url('/bg/star.png')] bg-cover bg-bottom" />
+
+      <div className="mx-auto w-full max-w-6xl px-4 pt-12 text-center sm:px-8 sm:pt-16 relative z-10">
         <div className="mb-4 inline-flex items-center gap-3 rounded-full border border-neutral-800 bg-neutral-900/80 px-4 py-2 text-sm text-neutral-200">
           <SparkleIcon
             size={18}
