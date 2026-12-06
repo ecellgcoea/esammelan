@@ -78,6 +78,9 @@ export default function Hero() {
           lens={0.5}
           fade={0}
           lightMode={false}
+          mixBlendMode="screen"
+          dpr={1}
+          style={{ width: "100%", height: "100%" }}
         />
       </motion.div>
 
