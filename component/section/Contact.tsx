@@ -9,6 +9,7 @@ import {
   YoutubeLogoIcon,
 } from "@phosphor-icons/react";
 import { BlurText } from "../ui/BlurText";
+import ContactCardReveal from "./ContactCardReveal";
 
 const socialLinks = [
   {
@@ -65,7 +66,7 @@ export default function Contact() {
         </header>
 
         <div className="mt-12 grid gap-5 md:grid-cols-3">
-          <article className={cardClassName}>
+          <ContactCardReveal className={cardClassName} delay={0}>
             <div className="flex items-center gap-3">
               <span className={iconTileClassName}>
                 <EnvelopeSimpleIcon size={28} weight="fill" aria-hidden="true" />
@@ -90,9 +91,9 @@ export default function Contact() {
               Send a mail
               <ArrowRightIcon size={20} aria-hidden="true" />
             </a>
-          </article>
+          </ContactCardReveal>
 
-          <article className={cardClassName}>
+          <ContactCardReveal className={cardClassName} delay={0.12}>
             <div className="flex items-center gap-3">
               <span className={iconTileClassName}>
                 <ShareNetworkIcon size={27} weight="fill" aria-hidden="true" />
@@ -123,9 +124,9 @@ export default function Contact() {
                 </li>
               ))}
             </ul>
-          </article>
+          </ContactCardReveal>
 
-          <article className={cardClassName}>
+          <ContactCardReveal className={cardClassName} delay={0.24}>
             <div className="flex items-center gap-3">
               <span className={iconTileClassName}>
                 <MapPinIcon size={27} weight="fill" aria-hidden="true" />
@@ -156,7 +157,7 @@ export default function Contact() {
               Open maps
               <ArrowRightIcon size={20} aria-hidden="true" />
             </a>
-          </article>
+          </ContactCardReveal>
         </div>
       </div>
     </section>
