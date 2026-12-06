@@ -7,13 +7,13 @@ export default function Navbar() {
       <div className="hidden sm:block">
         <ul className="flex flex-row gap-4 items-center">
           <li className="text-neutral-400 tracking-tight font-normal">
-            Events
+            <Link href="#events">Events</Link>
           </li>
           <li className="text-neutral-400 tracking-tight font-normal">
-            Speakers
+            <Link href="#speakers">Speakers</Link>
           </li>
           <li className="text-neutral-400 tracking-tight font-normal">
-            Glimpse
+            <Link href="#glimpse">Glimpse</Link>
           </li>
         </ul>
       </div>

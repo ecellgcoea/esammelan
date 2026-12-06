@@ -4,6 +4,7 @@ import { BlurText } from "../ui/BlurText";
 export default function Speaker() {
   return (
     <section
+      id="speakers"
       aria-labelledby="speaker-title"
       className="sm:m-20  rounded-xl relative isolate min-h-[64svh] overflow-hidden bg-black px-4 py-10 text-neutral-100 sm:px-8 sm:py-14"
     >

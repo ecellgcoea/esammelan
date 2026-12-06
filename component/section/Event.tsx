@@ -70,7 +70,7 @@ const experiences = [
 
 export default function Event() {
   return (
-    <section className="bg-[#040404] pb-16 sm:pb-24 relative">
+    <section id="events" className="bg-[#040404] pb-16 sm:pb-24 relative">
       <div className="pointer-events-none absolute inset-0 bg-[url('/bg/star.png')] bg-cover bg-bottom" />
 
       <div className="mx-auto w-full max-w-6xl px-4 pt-12 text-center sm:px-8 sm:pt-16 relative z-10">

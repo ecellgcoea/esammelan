@@ -9,7 +9,7 @@ import {
   useTransform,
 } from "motion/react";
 import Navbar from "../ui/Navbar";
-import { CaretDownIcon } from "@phosphor-icons/react";
+import { CalendarBlankIcon, CaretDownIcon } from "@phosphor-icons/react";
 import { useEffect, useRef, useState } from "react";
 
 const INK = "#1a0504";
@@ -175,31 +175,40 @@ export default function Hero() {
               students from across the region.
             </motion.p>
 
-            <motion.button
+            <motion.div
               {...enter(0.4)}
-              whileHover={reduceMotion ? undefined : { scale: 1.05 }}
-              whileTap={reduceMotion ? undefined : { scale: 0.97 }}
-              className="mt-7 min-h-11 rounded-xl bg-red-500 px-5 py-2 text-base font-semibold tracking-tight text-neutral-900 shadow-[0_0_30px_rgba(255,60,40,0.45)] transition-shadow hover:shadow-[0_0_44px_rgba(255,80,50,0.7)] sm:mt-8 sm:text-lg"
+              className="mt-6 flex flex-col items-center gap-2.5 sm:mt-8 sm:gap-3"
             >
-              View Events
-            </motion.button>
+              <div className="event-card-border relative flex max-w-full items-center gap-3 overflow-hidden rounded-2xl border border-red-300/20 bg-black/40 px-3.5 py-2.5 shadow-[0_0_32px_rgba(255,60,40,0.2)] backdrop-blur-md sm:gap-4 sm:px-7 sm:py-4">
+                <span className="flex size-9 shrink-0 items-center justify-center rounded-full bg-red-500/10 text-red-200 sm:size-12">
+                  <CalendarBlankIcon size={22} weight="duotone" aria-hidden="true" />
+                </span>
+                <div className="min-w-0 text-left">
+                  <p className="text-[9px] font-semibold uppercase tracking-[0.2em] text-red-200/75 sm:text-[10px] sm:tracking-[0.24em]">
+                    Event date
+                  </p>
+                  <p className="mt-0.5 text-lg font-semibold tracking-tight text-neutral-100 sm:text-2xl">
+                    20<sup className="ml-0.5 align-super text-xs">th</sup>{" "}
+                    December <span className="text-red-200">2026</span>
+                  </p>
+                </div>
+              </div>
+              <p className="flex items-center gap-2 text-[10px] font-medium uppercase tracking-[0.14em] text-neutral-400 sm:text-xs sm:tracking-[0.2em]">
+                Scroll below for more
+                <CaretDownIcon
+                  size={16}
+                  className={reduceMotion ? "" : "animate-bounce"}
+                  aria-hidden="true"
+                />
+              </p>
+            </motion.div>
           </div>
 
           <div className="flex flex-col items-center gap-2 pb-5 text-center text-sm text-neutral-400 sm:flex-row sm:items-end sm:justify-between sm:pb-6 sm:text-base sm:text-left">
             <p className="hidden pl-2 sm:block">Radiate The Cascade</p>
 
-            <p
-              className="order-3 flex animate-bounce items-center gap-2 motion-reduce:animate-none sm:order-2"
-              aria-label="Scroll down"
-            >
-              <CaretDownIcon size={28} />
-            </p>
-
             <div className="order-2 sm:order-3 sm:text-right">
-              <p className="text-base text-neutral-200 sm:text-xl">
-                20th December 2026
-              </p>
-              <p>GCoEA, Amravati</p>
+              <p className="text-neutral-200">GCoEA, Amravati</p>
             </div>
           </div>
         </motion.div>
