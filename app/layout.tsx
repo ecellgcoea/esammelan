@@ -1,8 +1,12 @@
 import localFont from "next/font/local";
-import { Orbitron } from "next/font/google";
+import { Orbitron, Geist } from "next/font/google";
 import "./globals.css";
 import lenis, { ReactLenis } from "lenis/react";
 import "lenis/dist/lenis.css";
+import { cn } from "@/lib/utils";
+
+const geist = Geist({subsets:['latin'],variable:'--font-sans'});
+
 const satoshi = localFont({
   src: [
     {
@@ -35,7 +39,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      className={`${satoshi.className} ${fasterStroker.variable} ${orbitron.variable}`}
+      className={cn(satoshi.className, fasterStroker.variable, orbitron.variable, "font-sans", geist.variable)}
     >
       <ReactLenis
         root
