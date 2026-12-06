@@ -1,3 +1,4 @@
+import type { ReactNode } from "react";
 import localFont from "next/font/local";
 import { Orbitron, Geist } from "next/font/google";
 import "./globals.css";
@@ -5,8 +6,37 @@ import lenis, { ReactLenis } from "lenis/react";
 import "lenis/dist/lenis.css";
 import { cn } from "@/lib/utils";
 import Loader from "@/component/loading/loader";
-
+import { Metadata } from "next";
 const geist = Geist({ subsets: ["latin"], variable: "--font-sans" });
+
+
+export const metadata: Metadata = {
+  metadataBase: new URL("https://esammelan.com"),
+  title: {
+    default: "E-Sammelan '26 | E-Cell GCOEA",
+    template: "%s | E-Sammelan '26",
+  },
+  description:
+    "Explore competitions and industry talks at E-Sammelan '26, presented by E-Cell GCOEA. Join us in Amravati on 20 December 2026.",
+  alternates: {
+    canonical: "/",
+  },
+  openGraph: {
+    title: "E-Sammelan '26 | E-Cell GCOEA",
+    description:
+      "Explore competitions and industry talks at E-Sammelan '26, presented by E-Cell GCOEA. Join us in Amravati on 20 December 2026.",
+    url: "https://esammelan.com",
+    siteName: "E-Sammelan '26",
+    locale: "en_IN",
+    type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "E-Sammelan '26 | E-Cell GCOEA",
+    description:
+      "Explore competitions and industry talks at E-Sammelan '26, presented by E-Cell GCOEA. Join us in Amravati on 20 December 2026.",
+  },
+};
 
 const satoshi = localFont({
   src: [
