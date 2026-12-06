@@ -1,5 +1,16 @@
 import Link from "next/link";
-import { ArrowUpRightIcon } from "@phosphor-icons/react";
+import EventLinkPopover from "./EventLinkPopover";
+
+const eventOptions = [
+  { label: "Gaming Arena", href: "#gaming-arena" },
+  { label: "Ignite Case", href: "#ignite-case" },
+  { label: "Startup Expo", href: "#startup-expo" },
+  { label: "Trade Verse", href: "#trade-verse" },
+  { label: "IPL Auction", href: "#ipl-auction" },
+];
+
+const navLinkClassName =
+  "transition-colors hover:text-red-400 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-red-400";
 
 export default function Navbar() {
   return (
@@ -7,13 +18,19 @@ export default function Navbar() {
       <div className="hidden sm:block">
         <ul className="flex flex-row gap-4 items-center">
           <li className="text-neutral-400 tracking-tight font-normal">
-            <Link href="#events">Events</Link>
+            <Link className={navLinkClassName} href="#events">
+              Events
+            </Link>
           </li>
           <li className="text-neutral-400 tracking-tight font-normal">
-            <Link href="#speakers">Speakers</Link>
+            <Link className={navLinkClassName} href="#speakers">
+              Speakers
+            </Link>
           </li>
           <li className="text-neutral-400 tracking-tight font-normal">
-            <Link href="#glimpse">Glimpse</Link>
+            <Link className={navLinkClassName} href="#glimpse">
+              Glimpse
+            </Link>
           </li>
         </ul>
       </div>
@@ -23,16 +40,15 @@ export default function Navbar() {
       </div>
       <div>
         <ul className="flex flex-row sm:gap-4 items-center">
-          <li className="hidden sm:block text-red-500 tracking-tight font-normal underline underline-offset-4">
-            <Link href="/brochure">Brochure</Link>
-          </li>
           <li className="text-neutral-900 tracking-tight font-semibold text-lg rounded-sm">
-            <button className="flex items-center gap-1 px-2 py-1 bg-red-500 rounded-lg">
-              Register Now
-              <span className="flex items-center justify-center bg-white rounded-sm">
-                <ArrowUpRightIcon size={18} />
-              </span>
-            </button>
+            <EventLinkPopover
+              options={eventOptions}
+              title="Choose an event"
+              external={false}
+              triggerVariant="navbar"
+              side="bottom"
+              align="end"
+            />
           </li>
         </ul>
       </div>

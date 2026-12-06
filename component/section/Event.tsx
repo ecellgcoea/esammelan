@@ -9,6 +9,7 @@ import {
   StrategyIcon,
 } from "@phosphor-icons/react";
 import { BlurText } from "../ui/BlurText";
+import EventLinkPopover from "../ui/EventLinkPopover";
 
 const experiences = [
   {
@@ -21,6 +22,10 @@ const experiences = [
     icon: GameControllerIcon,
     image: "/events/gamingarena.webp",
     imageAlt: "Students taking part in a competition",
+    registration: {
+      type: "link" as const,
+      href: "https://forms.gle/4UE1mQo8mz5ywepY9",
+    },
   },
   {
     id: "ignite-case",
@@ -32,6 +37,10 @@ const experiences = [
     icon: StrategyIcon,
     image: "/events/ignitecase.webp",
     imageAlt: "Participants at the E-Sammelan entrepreneurship summit",
+    registration: {
+      type: "link" as const,
+      href: "https://unstop.com/competitions/ignitecase-2026-government-college-of-engineering-amravati-maharashtra-1786029?lb=logged_out_user%3Futm_medium%3DShare&utm_source=competitions&utm_campaign=Logged_out_user",
+    },
   },
   {
     id: "startup-expo",
@@ -43,6 +52,19 @@ const experiences = [
     icon: RocketLaunchIcon,
     image: "/events/startupexpo.webp",
     imageAlt: "A speaker presenting on stage at E-Sammelan",
+    registration: {
+      type: "options" as const,
+      options: [
+        {
+          label: "College",
+          href: "https://docs.google.com/forms/d/e/1FAIpQLSdTvHAftyZ_kKQmu11XVZ9I2LO_FEbcYGfKHHGGh2tLM9r6HA/viewform",
+        },
+        {
+          label: "School",
+          href: "https://docs.google.com/forms/d/e/1FAIpQLSf7oWides65u7V80cHvgkec7Fc5HH8Ym81YjA6eCaq-o6Jgiw/viewform?usp=send_form",
+        },
+      ],
+    },
   },
   {
     id: "trade-verse",
@@ -54,6 +76,7 @@ const experiences = [
     icon: ChartLineUpIcon,
     image: "/events/tradeverse.webp",
     imageAlt: "Students taking part in an E-Sammelan activity",
+    registration: null,
   },
   {
     id: "ipl-auction",
@@ -65,6 +88,7 @@ const experiences = [
     icon: GavelIcon,
     image: "/events/iplauction.webp",
     imageAlt: "Students competing in an E-Sammelan event",
+    registration: null,
   },
 ];
 
@@ -124,6 +148,7 @@ export default function Event() {
         {experiences.map((experience, index) => {
           const imageComesFirst = index % 2 === 0;
           const EventIcon = experience.icon;
+          const registration = experience.registration;
 
           return (
             <article
@@ -170,21 +195,43 @@ export default function Event() {
                   <div className="my-4 border-t border-neutral-800 sm:my-5" />
 
                   <div className="flex flex-wrap items-center gap-3">
-                    <button
-                      type="button"
-                      disabled
-                      title="Registration link will be added later"
-                      className="inline-flex items-center gap-2 rounded-full bg-red-500 py-1.5 pl-4 pr-1.5 text-sm font-semibold text-neutral-950 disabled:cursor-not-allowed"
-                    >
-                      Register Now
-                      <span className="flex size-7 items-center justify-center rounded-full bg-white text-neutral-950">
-                        <ArrowUpRightIcon
-                          size={16}
-                          weight="bold"
-                          aria-hidden="true"
-                        />
-                      </span>
-                    </button>
+                    {registration?.type === "link" ? (
+                      <a
+                        href={registration.href}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-2 rounded-full bg-red-500 py-1.5 pl-4 pr-1.5 text-sm font-semibold text-neutral-950 transition-colors hover:bg-red-400 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red-300"
+                      >
+                        Register Now
+                        <span className="flex size-7 items-center justify-center rounded-full bg-white text-neutral-950">
+                          <ArrowUpRightIcon
+                            size={16}
+                            weight="bold"
+                            aria-hidden="true"
+                          />
+                        </span>
+                      </a>
+                    ) : registration?.type === "options" ? (
+                      <EventLinkPopover
+                        options={registration.options}
+                      />
+                    ) : (
+                      <button
+                        type="button"
+                        disabled
+                        title="Registration link will be added later"
+                        className="inline-flex items-center gap-2 rounded-full bg-red-500 py-1.5 pl-4 pr-1.5 text-sm font-semibold text-neutral-950 disabled:cursor-not-allowed"
+                      >
+                        Register Now
+                        <span className="flex size-7 items-center justify-center rounded-full bg-white text-neutral-950">
+                          <ArrowUpRightIcon
+                            size={16}
+                            weight="bold"
+                            aria-hidden="true"
+                          />
+                        </span>
+                      </button>
+                    )}
                     <span className="ml-auto rounded-full bg-neutral-900 px-3 py-1 text-xs text-neutral-200 sm:text-sm">
                       {experience.highlight}
                     </span>
