@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { BlurText } from "../ui/BlurText";
 
 export default function Speaker() {
   return (
@@ -28,10 +29,12 @@ export default function Speaker() {
             id="speaker-title"
             className="text-4xl leading-[0.95] font-bold tracking-tight sm:text-5xl md:text-6xl"
           >
-            <span className="block text-neutral-100">A Voice Worth</span>
-            <span className="mt-1 block bg-linear-to-r from-[#8b0000] via-[#c4503f] to-[#fbb08a] bg-clip-text text-transparent">
-              Waiting For
-            </span>
+            <BlurText text="A Voice Worth" as="span" className="text-neutral-100" />
+            <BlurText
+              text="Waiting For"
+              as="span"
+              className="mt-1 bg-linear-to-r from-[#8b0000] via-[#c4503f] to-[#fbb08a] bg-clip-text text-transparent"
+            />
           </h2>
           <p className="mt-5 max-w-xl text-sm leading-relaxed text-neutral-200 sm:text-base">
             A special guest is coming to the E-Sammelan&apos;26 stage. Their

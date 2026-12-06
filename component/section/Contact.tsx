@@ -8,6 +8,7 @@ import {
   ShareNetworkIcon,
   YoutubeLogoIcon,
 } from "@phosphor-icons/react";
+import { BlurText } from "../ui/BlurText";
 
 const socialLinks = [
   {
@@ -51,9 +52,11 @@ export default function Contact() {
       />
       <div className="relative z-10 mx-auto max-w-6xl">
         <header className="mx-auto max-w-4xl text-center">
-          <h2 className="text-4xl font-semibold tracking-tight text-red-500 sm:text-5xl">
-            Reach us
-          </h2>
+          <BlurText
+            text="Reach us"
+            as="h2"
+            className="justify-center text-4xl font-semibold tracking-tight text-red-500 sm:text-5xl"
+          />
           <p className="mt-5 text-lg leading-relaxed text-neutral-400 sm:text-xl">
             From questions to collaborations, we&apos;d love to hear from you.
             Reach out to the E-Cell GCOEA team and stay connected with
@@ -67,7 +70,11 @@ export default function Contact() {
               <span className={iconTileClassName}>
                 <EnvelopeSimpleIcon size={28} weight="fill" aria-hidden="true" />
               </span>
-              <h3 className="text-2xl font-semibold text-white">Email</h3>
+              <BlurText
+                text="Email"
+                as="h3"
+                className="text-2xl font-semibold text-white"
+              />
             </div>
             <p className="mt-6 text-lg leading-relaxed text-neutral-400">
               Have a question or want to work together? Drop us an email and
@@ -90,7 +97,11 @@ export default function Contact() {
               <span className={iconTileClassName}>
                 <ShareNetworkIcon size={27} weight="fill" aria-hidden="true" />
               </span>
-              <h3 className="text-2xl font-semibold text-white">Social</h3>
+              <BlurText
+                text="Social"
+                as="h3"
+                className="text-2xl font-semibold text-white"
+              />
             </div>
             <p className="mt-6 text-lg leading-relaxed text-neutral-400">
               Stay connected and see what we&apos;re working on. Follow us
@@ -119,7 +130,11 @@ export default function Contact() {
               <span className={iconTileClassName}>
                 <MapPinIcon size={27} weight="fill" aria-hidden="true" />
               </span>
-              <h3 className="text-2xl font-semibold text-white">Location</h3>
+              <BlurText
+                text="Location"
+                as="h3"
+                className="text-2xl font-semibold text-white"
+              />
             </div>
             <p className="mt-6 text-lg leading-relaxed text-neutral-400">
               Come visit us or find us on the map. We&apos;d love to have you

@@ -9,6 +9,7 @@ import {
   useScroll,
   useTransform,
 } from "motion/react";
+import { BlurText } from "../ui/BlurText";
 import { useEffect, useRef, useState } from "react";
 
 export type GalleryImage = {
@@ -150,9 +151,14 @@ export default function Gallery() {
         <div className="mt-4 flex flex-col gap-5 md:flex-row md:items-end md:justify-between">
           <h2
             id="gallery-title"
-            className="max-w-4xl text-left text-4xl leading-[0.98] font-bold tracking-tight text-neutral-100 text-pretty sm:text-6xl lg:text-7xl"
+            className="flex max-w-4xl flex-wrap gap-x-[0.28em] text-left text-4xl leading-[0.98] font-bold tracking-tight text-neutral-100 text-pretty sm:text-6xl lg:text-7xl"
           >
-            {galleryConfig.heading} <span className="whitespace-nowrap font-fs bg-linear-to-r from-[#8b0000] via-[#c4503f] to-[#fbb08a] bg-clip-text text-transparent">E-sammelan</span>
+            <BlurText text={galleryConfig.heading} as="span" />
+            <BlurText
+              text="E-sammelan"
+              as="span"
+              className="whitespace-nowrap bg-linear-to-r from-[#8b0000] via-[#c4503f] to-[#fbb08a] bg-clip-text font-fs text-transparent"
+            />
           </h2>
           <div className="max-w-md text-left md:pb-1">
             <p className="text-sm leading-relaxed text-neutral-400 sm:text-lg">

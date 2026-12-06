@@ -8,6 +8,7 @@ import {
   SparkleIcon,
   StrategyIcon,
 } from "@phosphor-icons/react";
+import { BlurText } from "../ui/BlurText";
 
 const experiences = [
   {
@@ -83,11 +84,17 @@ export default function Event() {
           <span className="h-4 w-px bg-neutral-700" aria-hidden="true" />
           <span>The Lineup</span>
         </div>
-        <h2 className="text-3xl font-bold tracking-tight text-neutral-100 sm:text-5xl">
-          Events at{" "}
-          <span className="bg-linear-to-r from-[#8b0000] via-[#c4503f] to-[#fbb08a] bg-clip-text text-transparent font-fs">
-            E-SAMMELAN
-          </span>
+        <h2 className="flex flex-wrap justify-center gap-x-2 text-3xl font-bold tracking-tight sm:text-5xl">
+          <BlurText
+            text="Events at"
+            as="span"
+            className="text-neutral-100"
+          />
+          <BlurText
+            text="E-SAMMELAN"
+            as="span"
+            className="bg-linear-to-r from-[#8b0000] via-[#c4503f] to-[#fbb08a] bg-clip-text font-fs text-transparent"
+          />
         </h2>
         <p className="mx-auto mt-4 max-w-2xl text-sm leading-relaxed text-neutral-400 sm:text-lg">
           Compete, create, pitch, and trade across experiences built to
@@ -140,7 +147,10 @@ export default function Event() {
                           aria-hidden="true"
                         />
                       </span>
-                      <span>{experience.title}</span>
+                      <BlurText
+                        text={experience.title}
+                        as="span"
+                      />
                     </h3>
                     <p className="mt-3 max-w-xl text-sm leading-relaxed font-semibold text-neutral-200 sm:text-lg">
                       {experience.description}

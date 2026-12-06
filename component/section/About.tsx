@@ -4,6 +4,7 @@ import Image from "next/image";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { useEffect, useState } from "react";
 import { SparkleIcon } from "@phosphor-icons/react";
+import { BlurText } from "../ui/BlurText";
 const imageOptions = {
   compete: {
     label: "Compete",
@@ -75,21 +76,25 @@ export default function About() {
             <span>About</span>
           </div>
 
-          <h1 className="text-5xl font-bold tracking-tight text-neutral-100 text-pretty sm:text-6xl">
-            Inside{" "}
-            <span className="bg-linear-to-r from-[#8b0000] via-[#c4503f] to-[#fbb08a] bg-clip-text font-fs text-transparent whitespace-nowrap">
-              E-sammelan
-            </span>
+          <h1 className="flex flex-wrap justify-center gap-x-[0.28em] text-5xl font-bold tracking-tight text-neutral-100 text-pretty sm:text-6xl">
+            <BlurText text="Inside" as="span" />
+            <BlurText
+              text="E-sammelan"
+              as="span"
+              className="whitespace-nowrap bg-linear-to-r from-[#8b0000] via-[#c4503f] to-[#fbb08a] bg-clip-text font-fs text-transparent"
+            />
           </h1>
-          <h1 className="text-xl text-balance">
-            <span className="text-neutral-300 font-semibold">
-              Where Ideas Meet Opportunity.{""}
-            </span>
-            .
-            <span className="text-neutral-400">
-              Bold ideas, spirited competition, immersive experiences, and
-              inspiring voices—all in one unforgettable gathering.
-            </span>
+          <h1 className="flex w-full flex-col items-center text-xl text-balance">
+            <BlurText
+              text="Where Ideas Meet Opportunity."
+              as="span"
+              className="w-full justify-center font-semibold text-neutral-300"
+            />
+            <BlurText
+              text="Bold ideas, spirited competition, immersive experiences, and inspiring voices—all in one unforgettable gathering."
+              as="span"
+              className="w-full justify-center text-neutral-400"
+            />
           </h1>
         </div>
         <div className="mx-auto mb-6 w-fit rounded-lg bg-neutral-900 px-4 py-2 text-neutral-300 sm:mb-8">
