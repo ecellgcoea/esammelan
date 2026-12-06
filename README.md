@@ -1,45 +1,90 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# E-Sammelan Website
 
-## Getting Started
+The official website for **E-Sammelan'26**, the flagship event of
+[E-Cell GCOEA](https://ecellgcoea.com).
 
-Clone the repository and install its dependencies:
+Built with Next.js, React, TypeScript, Tailwind CSS, Motion, and Lenis smooth
+scrolling.
 
-```bash 
-git clone https://github.com/p1yushbelwe/ecell-gcoea
+## Prerequisites
 
-# Then
+Make sure you have the following installed:
 
-npm install
+- [Node.js](https://nodejs.org/) 20 or newer
+- npm
+- Git
+
+## Clone and Run the Website
+
+1. Clone the repository:
+
+   ```bash
+   git clone https://github.com/ecellgcoea/esammelan.git
+   ```
+
+2. Enter the project directory:
+
+   ```bash
+   cd esammelan
+   ```
+
+3. Install the dependencies:
+
+   ```bash
+   npm install
+   ```
+
+4. Start the development server:
+
+   ```bash
+   npm run dev
+   ```
+
+5. Open [http://localhost:3000](http://localhost:3000) in your browser.
+
+The page will refresh automatically when you update the source files.
+
+## Available Commands
+
+| Command | Description |
+| --- | --- |
+| `npm run dev` | Starts the development server |
+| `npm run build` | Creates a production build |
+| `npm run start` | Runs the production build |
+| `npm run lint` | Runs ESLint |
+
+## Project Structure
+
+```text
+app/                 Application routes and layout
+component/           Page sections and reusable interface components
+components/          Shared visual components
+lib/                 Shared utilities
+public/              Images, videos, fonts, and other static assets
 ```
 
-Change the branch to dev
+## Branch Guidelines
 
-```bash 
-git checkout dev 
-```
+- Make changes in the `dev` branch.
+- The `main` branch is reserved for reviewed production builds and releases.
+- Open pull requests only when requested by the E-Cell technical team.
 
-Then, run the development server:
+## Contribution Policy
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+This repository is **not open to public contributions**.
 
-> **Disclaimer:** The project has two branches: `main` and `dev`. Make changes only in `dev`; `main` is used exclusively for build merges.
+Contributions are permitted only from active members of the
+**E-Cell GCOEA Technical Team**. Unauthorized pull requests, forks intended for
+independent use, or other contributions will not be accepted.
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Website Clone Policy
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Cloning, copying, republishing, or recreating this website or its design for
+another event, organization, or public project is **not allowed** without prior
+written permission from E-Cell GCOEA.
 
-The project currently uses the Satoshi and Orbitron fonts, optimized with Next.js fonts.
+The source is available for authorized team setup and development only.
 
-# Contribution
+## Maintainers
 
-This project is not open to contributions from outside sources. Only members of the E-Cell technical team may fork the repository and submit pull requests.
-
-# THANK YOU
+E-Cell GCOEA Technical Team
