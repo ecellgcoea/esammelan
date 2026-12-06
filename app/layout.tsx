@@ -50,7 +50,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           touchInertiaExponent: 1.75, // how quickly momentum fades
         }}
       >
-        <body>{children}</body>
+        <body suppressHydrationWarning>{children}</body>
       </ReactLenis>
     </html>
   );
