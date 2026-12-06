@@ -18,9 +18,9 @@ export default function Home() {
   });
   return (
     <div className="bg-neutral-950">
-      <motion.div className="bg-neutral-800 "
+      <motion.div className="bg-neutral-950 "
       ref={ref}
-      animate={{ padding: isInView ? 12 : 0 }}
+      animate={{ padding: isInView ? 10 : 0 }}
       transition={{ duration: 0.2, ease: "easeInOut" }}
       >
         <Hero /> 

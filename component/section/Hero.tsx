@@ -72,7 +72,7 @@ export default function Hero() {
       animate={{ borderRadius: isInView ? "2rem" : 0 }}
       transition={{ duration: 0.3, ease: "easeInOut" }}
     >
-      <div className="absolute inset-0 z-0 overflow-hidden bg-[#1a0504] md:hidden">
+      <div className="absolute inset-0 z-0 overflow-hidden bg-[#020000] md:hidden">
         <video
           ref={backgroundVideoRef}
           id="lightfall-background-video"

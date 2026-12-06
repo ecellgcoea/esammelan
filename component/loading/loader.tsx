@@ -1,10 +1,32 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import { useLenis } from "lenis/react";
 
 export default function Loader() {
   const [progress, setProgress] = useState(0);
   const [isLoading, setIsLoading] = useState(true);
+  const lenis = useLenis();
+  const isReload = useRef(false);
+
+  useEffect(() => {
+    const navigationEntry = performance.getEntriesByType(
+      "navigation",
+    )[0] as PerformanceNavigationTiming | undefined;
+    isReload.current = navigationEntry?.type === "reload";
+    if (!isReload.current) return;
+
+    window.history.scrollRestoration = "manual";
+    window.scrollTo(0, 0);
+    lenis?.scrollTo(0, { immediate: true });
+  }, [lenis]);
+
+  useEffect(() => {
+    if (isLoading || !isReload.current) return;
+
+    window.scrollTo(0, 0);
+    lenis?.scrollTo(0, { immediate: true });
+  }, [isLoading, lenis]);
 
   useEffect(() => {
     const shownAt = performance.now();
