@@ -6,7 +6,7 @@ import "lenis/dist/lenis.css";
 import { cn } from "@/lib/utils";
 import Loader from "@/component/loading/loader";
 
-const geist = Geist({subsets:['latin'],variable:'--font-sans'});
+const geist = Geist({ subsets: ["latin"], variable: "--font-sans" });
 
 const satoshi = localFont({
   src: [
@@ -40,15 +40,25 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      className={cn(satoshi.className, fasterStroker.variable, orbitron.variable, "font-sans", geist.variable)}
+      className={cn(
+        satoshi.className,
+        fasterStroker.variable,
+        orbitron.variable,
+        "font-sans",
+        geist.variable,
+      )}
     >
       <ReactLenis
         root
         options={{
           syncTouch: true,
-          touchMultiplier: 1.1, // swipe sensitivity
-          syncTouchLerp: 0.075, // how smoothly touch motion settles
-          touchInertiaExponent: 1.75, // how quickly momentum fades
+          touchMultiplier: 1,
+          syncTouchLerp: 0.075,
+          touchInertiaExponent: 1.7,
+          smoothWheel: true,
+          wheelMultiplier: 1,
+          stopInertiaOnNavigate: true,
+          respectReducedMotion: true,
         }}
       >
         <body suppressHydrationWarning>

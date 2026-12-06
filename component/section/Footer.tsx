@@ -1,5 +1,6 @@
 import {
   FacebookLogoIcon,
+  HeartIcon,
   InstagramLogoIcon,
   LinkedinLogoIcon,
   YoutubeLogoIcon,
@@ -123,6 +124,25 @@ export default function Footer() {
             <p>© 2026 E-Sammelan. All rights reserved.</p>
             <p>An initiative by E-Cell GCOEA</p>
           </div>
+          <p className="flex flex-wrap items-center gap-1 text-sm text-neutral-500">
+            Crafted with
+            <HeartIcon
+              size={16}
+              weight="fill"
+              className="text-red-400"
+              aria-hidden="true"
+            />
+            by
+            <a
+              href="https://www.linkedin.com/in/piyushbelwe/"
+              target="_blank"
+              rel="noreferrer"
+              className="text-neutral-300 underline underline-offset-2 transition-colors hover:text-red-400 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red-400"
+            >
+              Piyush Belwe
+            </a>
+            <span>(Technical Head)</span>
+          </p>
           <ul className="flex items-center gap-1">
             {socialLinks.map(({ name, href, icon: Icon }) => (
               <li key={name}>
