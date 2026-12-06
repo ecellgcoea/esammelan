@@ -17,8 +17,9 @@ export default function Navbar() {
           </li>
         </ul>
       </div>
-      <div className="text-xl font-black tracking-wider text-neutral-200 font-fs">
-        ESAMMELAN
+      <div className="text-neutral-200">
+       <span className="hidden sm:block whitespace-nowrap text-xs font-semibold tracking-tight sm:text-sm md:text-base lg:text-lg xl:text-xl">Government College Of Engineering, Amravati</span>
+       <span className="sm:hidden font-mono text-lg font-bold tracking-wide text-red-200">GCOEA</span>
       </div>
       <div>
         <ul className="flex flex-row sm:gap-4 items-center">
