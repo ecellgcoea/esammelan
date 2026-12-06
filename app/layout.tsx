@@ -4,6 +4,7 @@ import "./globals.css";
 import lenis, { ReactLenis } from "lenis/react";
 import "lenis/dist/lenis.css";
 import { cn } from "@/lib/utils";
+import Loader from "@/component/loading/loader";
 
 const geist = Geist({subsets:['latin'],variable:'--font-sans'});
 
@@ -50,7 +51,10 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           touchInertiaExponent: 1.75, // how quickly momentum fades
         }}
       >
-        <body suppressHydrationWarning>{children}</body>
+        <body suppressHydrationWarning>
+          <Loader />
+          {children}
+        </body>
       </ReactLenis>
     </html>
   );

@@ -16,6 +16,7 @@ const INK = "#1a0504";
 
 export default function Hero() {
   const ref = useRef<HTMLDivElement>(null);
+  const backgroundVideoRef = useRef<HTMLVideoElement>(null);
 
   // Start with the video so mobile devices don't briefly initialize the shader.
   const [isMobileViewport, setIsMobileViewport] = useState(true);
@@ -23,13 +24,24 @@ export default function Hero() {
 
   useEffect(() => {
     const mediaQuery = window.matchMedia("(max-width: 767px)");
-    const updateViewport = () => setIsMobileViewport(mediaQuery.matches);
+    const updateViewport = () => {
+      const isMobile = mediaQuery.matches;
+      setIsMobileViewport(isMobile);
+
+      if (isMobile && !reduceMotion) {
+        backgroundVideoRef.current?.play().catch((error: unknown) => {
+          console.error("Unable to start the Lightfall background video.", error);
+        });
+      } else {
+        backgroundVideoRef.current?.pause();
+      }
+    };
 
     updateViewport();
     mediaQuery.addEventListener("change", updateViewport);
 
     return () => mediaQuery.removeEventListener("change", updateViewport);
-  }, []);
+  }, [reduceMotion]);
 
   const isInView = useInView(ref, {
     amount: 0.35,
@@ -60,24 +72,25 @@ export default function Hero() {
       animate={{ borderRadius: isInView ? "2rem" : 0 }}
       transition={{ duration: 0.3, ease: "easeInOut" }}
     >
-      {/* Mobile video background */}
-      {isMobileViewport ? (
-        <div className="absolute inset-0 z-0 overflow-hidden bg-[#1a0504]">
-          <video
-            className="absolute inset-0 h-full w-full object-cover object-center"
-            autoPlay={!reduceMotion}
-            muted
-            loop
-            playsInline
-            preload="metadata"
-            aria-hidden="true"
-            tabIndex={-1}
-          >
-            <source src="/bg/lightfall.mp4" type="video/mp4" />
-          </video>
-        </div>
-      ) : (
-        /* Shader background for larger screens */
+      <div className="absolute inset-0 z-0 overflow-hidden bg-[#1a0504] md:hidden">
+        <video
+          ref={backgroundVideoRef}
+          id="lightfall-background-video"
+          className="absolute inset-0 h-full w-full object-cover object-center"
+          autoPlay={!reduceMotion && isMobileViewport}
+          muted
+          loop
+          playsInline
+          preload="auto"
+          aria-hidden="true"
+          tabIndex={-1}
+        >
+          <source src="/bg/lightfall.mp4" type="video/mp4" />
+        </video>
+      </div>
+
+      {/* Shader background for larger screens */}
+      {!isMobileViewport && (
         <motion.div
           className="absolute inset-0 z-0 overflow-hidden"
           style={{ opacity: reduceMotion ? 1 : streakOpacity }}
