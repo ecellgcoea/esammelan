@@ -22,6 +22,8 @@ const experiences = [
     icon: GameControllerIcon,
     image: "/events/gamingarena.webp",
     imageAlt: "Students taking part in a competition",
+    brochureHref:
+      "https://drive.google.com/file/d/1_F5n57wO37PyZ-XdQV8WCj2TZVrny23R/view?usp=drivesdk",
     registration: {
       type: "link" as const,
       href: "https://forms.gle/4UE1mQo8mz5ywepY9",
@@ -37,6 +39,8 @@ const experiences = [
     icon: StrategyIcon,
     image: "/events/ignitecase.webp",
     imageAlt: "Participants at the E-Sammelan entrepreneurship summit",
+    brochureHref:
+      "https://drive.google.com/file/d/1uehy9Hb4N_dKqXRSObnHgRkzvlI2x2S_/view?usp=drive_link",
     registration: {
       type: "link" as const,
       href: "https://unstop.com/competitions/ignitecase-2026-government-college-of-engineering-amravati-maharashtra-1786029?lb=logged_out_user%3Futm_medium%3DShare&utm_source=competitions&utm_campaign=Logged_out_user",
@@ -52,6 +56,8 @@ const experiences = [
     icon: RocketLaunchIcon,
     image: "/events/startupexpo.webp",
     imageAlt: "A speaker presenting on stage at E-Sammelan",
+    brochureHref:
+      "https://drive.google.com/file/d/1C3DUqfpmNOj1mdS3YpmKY3X46QmgsZtX/view?usp=drivesdk",
     registration: {
       type: "options" as const,
       options: [
@@ -76,6 +82,7 @@ const experiences = [
     icon: ChartLineUpIcon,
     image: "/events/tradeverse.webp",
     imageAlt: "Students taking part in an E-Sammelan activity",
+    brochureHref: null,
     registration: null,
   },
   {
@@ -88,6 +95,7 @@ const experiences = [
     icon: GavelIcon,
     image: "/events/iplauction.webp",
     imageAlt: "Students competing in an E-Sammelan event",
+    brochureHref: null,
     registration: null,
   },
 ];
@@ -231,6 +239,21 @@ export default function Event() {
                           />
                         </span>
                       </button>
+                    )}
+                    {experience.brochureHref && (
+                      <a
+                        href={experience.brochureHref}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-2 rounded-full border border-neutral-700 px-4 py-2 text-sm font-semibold text-neutral-200 transition-colors hover:border-red-400/60 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red-300"
+                      >
+                        Brochure
+                        <ArrowUpRightIcon
+                          size={16}
+                          weight="bold"
+                          aria-hidden="true"
+                        />
+                      </a>
                     )}
                     <span className="ml-auto rounded-full bg-neutral-900 px-3 py-1 text-xs text-neutral-200 sm:text-sm">
                       {experience.highlight}
