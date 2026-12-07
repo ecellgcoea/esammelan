@@ -9,10 +9,38 @@ import {
   useTransform,
 } from "motion/react";
 import Navbar from "../ui/Navbar";
-import { CalendarBlankIcon, CaretDownIcon } from "@phosphor-icons/react";
+import {
+  FacebookLogoIcon,
+  InstagramLogoIcon,
+  LinkedinLogoIcon,
+  YoutubeLogoIcon,
+} from "@phosphor-icons/react";
 import { useEffect, useRef, useState } from "react";
 
 const INK = "#1a0504";
+
+const socialLinks = [
+  {
+    name: "Instagram",
+    href: "https://www.instagram.com/ecellgcoea/",
+    icon: InstagramLogoIcon,
+  },
+  {
+    name: "YouTube",
+    href: "https://www.youtube.com/@e-cellgcoea",
+    icon: YoutubeLogoIcon,
+  },
+  {
+    name: "LinkedIn",
+    href: "https://in.linkedin.com/company/e-cell-gcoea",
+    icon: LinkedinLogoIcon,
+  },
+  {
+    name: "Facebook",
+    href: "https://www.facebook.com/ecellgcoea/",
+    icon: FacebookLogoIcon,
+  },
+];
 
 export default function Hero() {
   const ref = useRef<HTMLDivElement>(null);
@@ -30,7 +58,10 @@ export default function Hero() {
 
       if (isMobile && !reduceMotion) {
         backgroundVideoRef.current?.play().catch((error: unknown) => {
-          console.error("Unable to start the Lightfall background video.", error);
+          console.error(
+            "Unable to start the Lightfall background video.",
+            error,
+          );
         });
       } else {
         backgroundVideoRef.current?.pause();
@@ -149,24 +180,24 @@ export default function Hero() {
         <Navbar />
 
         <motion.div
-          className="flex min-h-[calc(100svh-4rem)] flex-col px-4 sm:min-h-[calc(100dvh-4rem)] sm:px-8"
+          className="flex min-h-[calc(100svh-4rem)] flex-col sm:min-h-[calc(100dvh-4rem)]"
           initial={{ opacity: 0, y: 0 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ amount: 0.3 }}
           transition={{ duration: 0.2, ease: "easeInOut" }}
         >
-          <div className="flex flex-1 flex-col items-center justify-center py-8">
+          <div className="flex flex-1 flex-col items-center justify-center">
             <motion.p
               {...enter(0)}
-              className="event-card-border relative mb-6 inline-flex bg-black/30 px-4 py-1 text-xs font-normal tracking-[0.18em] text-red-200 backdrop-blur-md sm:mb-4 sm:px-[18px] sm:text-sm sm:tracking-widest"
+              className="event-card-border relative mb-[32px] inline-flex bg-black/30 px-[16px] py-[4px] text-[14px] font-normal tracking-widest text-red-200 backdrop-blur-md sm:mb-[24px] sm:px-[18px] sm:text-[16px] sm:tracking-widest"
             >
               E-CELL GCOEA PRESENTS
             </motion.p>
 
             <motion.h1
-              className="font-fs bg-linear-to-r from-[#8b0000] via-[#c4503f] to-[#fbb08a] bg-clip-text text-center text-[clamp(2.25rem,10.5vw,8rem)] font-bold uppercase leading-none tracking-wide text-transparent"
+              className="font-fs bg-linear-to-r from-[#8b0000] via-[#c4503f] to-[#fbb08a] bg-clip-text text-center text-[clamp(2.25rem,10.75vw,8rem)] font-medium uppercase leading-none tracking-tight text-transparent"
               style={{
-                filter: "drop-shadow(0 0 28px rgba(255, 80, 40, 0.3))",
+                filter: "drop-shadow(0 0 28px rgba(255, 80, 40, 0.25))",
               }}
               initial={reduceMotion ? false : { opacity: 0, scale: 0.85 }}
               animate={{ opacity: 1, scale: 1 }}
@@ -177,7 +208,7 @@ export default function Hero() {
 
             <motion.p
               {...enter(0.25)}
-              className="mt-3 max-w-lg px-3 text-center text-sm font-semibold tracking-tight text-[#e9d9d2] sm:max-w-xl sm:px-0 sm:text-lg"
+              className="mt-[8px] sm:mt-[0px] text-center text-[16px] leading-snug font-medium tracking-normal text-[#e9d9d2] sm:max-w-xl sm:text-lg"
               style={{
                 textShadow:
                   "0 0 14px rgba(10,4,4,0.95), 0 0 4px rgba(10,4,4,0.8)",
@@ -189,40 +220,51 @@ export default function Hero() {
             </motion.p>
 
             <motion.div
-              {...enter(0.4)}
-              className="mt-6 flex flex-col items-center gap-2.5 sm:mt-8 sm:gap-3"
+              {...enter(0.35)}
+              className="mt-7 w-full max-w-3xl px-4 sm:px-0"
             >
-              <div className="event-card-border relative flex max-w-full items-center gap-3 overflow-hidden rounded-2xl border border-red-300/20 bg-black/40 px-3.5 py-2.5 shadow-[0_0_32px_rgba(255,60,40,0.2)] backdrop-blur-md sm:gap-4 sm:px-7 sm:py-4">
-                <span className="flex size-9 shrink-0 items-center justify-center rounded-full bg-red-500/10 text-red-200 sm:size-12">
-                  <CalendarBlankIcon size={22} weight="duotone" aria-hidden="true" />
-                </span>
-                <div className="min-w-0 text-left">
-                  <p className="text-[9px] font-semibold uppercase tracking-[0.2em] text-red-200/75 sm:text-[10px] sm:tracking-[0.24em]">
-                    Event date
-                  </p>
-                  <p className="mt-0.5 text-lg font-semibold tracking-tight text-neutral-100 sm:text-2xl">
-                    20<sup className="ml-0.5 align-super text-xs">th</sup>{" "}
-                    December <span className="text-red-200">2026</span>
+              <div
+                role="group"
+                aria-label="Event information"
+                className="grid gap-2 rounded-2xl border border-white/10 bg-black/50 p-2 backdrop-blur-md sm:grid-cols-3"
+              >
+                <div className="flex min-h-20 flex-col justify-center rounded-xl bg-[#171717] px-4 py-3 text-left">
+                  <p className="text-xs text-neutral-400">Date</p>
+                  <p className="mt-1 text-base font-semibold text-neutral-100">
+                    20th December
                   </p>
                 </div>
+                <div className="flex min-h-20 flex-col justify-center rounded-xl bg-[#171717] px-4 py-3 text-left">
+                  <p className="text-xs text-neutral-400">Venue</p>
+                  <p className="mt-1 text-base font-semibold text-neutral-100">
+                    GCOE, Amravati
+                  </p>
+                </div>
+                <div className="flex min-h-20 flex-col justify-center rounded-xl bg-[#171717] px-4 py-3 text-left">
+                  <p className="text-xs text-neutral-400">Social links</p>
+                  <ul className="mt-2 flex items-center gap-4">
+                    {socialLinks.map(({ name, href, icon: Icon }) => (
+                      <li key={name}>
+                        <a
+                          href={href}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          aria-label={name}
+                          title={name}
+                          className="text-neutral-300 transition-colors hover:text-red-300 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-red-300"
+                        >
+                          <Icon size={22} weight="fill" aria-hidden="true" />
+                        </a>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
               </div>
-              <p className="flex items-center gap-2 text-[10px] font-medium uppercase tracking-[0.14em] text-neutral-400 sm:text-xs sm:tracking-[0.2em]">
-                Scroll below for more
-                <CaretDownIcon
-                  size={16}
-                  className={reduceMotion ? "" : "animate-bounce"}
-                  aria-hidden="true"
-                />
-              </p>
             </motion.div>
           </div>
 
           <div className="flex flex-col items-center gap-2 pb-5 text-center text-sm text-neutral-400 sm:flex-row sm:items-end sm:justify-between sm:pb-6 sm:text-base sm:text-left">
             <p className="hidden pl-2 sm:block">Radiate The Cascade</p>
-
-            <div className="order-2 sm:order-3 sm:text-right">
-              <p className="text-neutral-200">GCoEA, Amravati</p>
-            </div>
           </div>
         </motion.div>
       </div>
