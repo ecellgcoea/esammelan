@@ -127,28 +127,24 @@ export default function Hero() {
           style={{ opacity: reduceMotion ? 1 : streakOpacity }}
         >
           <Lightfall
-            colors={["#9B2016", "#BD4838", "#ED9876"]}
-            backgroundColor="#ff4d1a"
-            speed={0.65}
-            streakCount={3}
-            streakWidth={1}
-            twinkle={0.6}
-            backgroundGlow={0.08}
-            headGlow={0.45}
-            bloom={0.2}
-            mouseInteraction
-            holdToWarp
+            colors={["#C4160F", "#FF4B2B", "#FFB27A"]}
+            backgroundColor="#050A1A"
+            speed={1}
+            streakCount={4}
+            streakWidth={1.1}
+            twinkle={1}
+            backgroundGlow={1}
+            headGlow={0.8}
+            bloom={0.9}
             intro
-            streakLength={1.5}
-            density={0.4}
-            glow={1}
-            depth={1.4}
+            streakLength={1}
+            density={0.55}
+            glow={1.3}
+            depth={1.6}
             zoom={2.2}
-            mouseStrength={0.4}
-            mouseRadius={0.45}
-            lens={0.5}
+            lens={0}
             fade={0}
-            lightMode={false}
+            lightMode={true}
             mixBlendMode="screen"
             dpr={1}
             style={{ width: "100%", height: "100%" }}
