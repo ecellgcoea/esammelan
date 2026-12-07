@@ -47,7 +47,7 @@ export default function About() {
   }, [prefersReducedMotion, selectedImage]);
 
   return (
-    <div className="relative isolate flex min-h-screen flex-col justify-center overflow-hidden bg-linear-180 from-neutral-950 via-neutral-950 to-black px-4 py-12 sm:px-8 sm:py-16">
+    <div className="relative isolate flex min-h-screen flex-col justify-center overflow-hidden bg-[#161616] px-4 py-12 sm:px-8 sm:py-9">
       <video
         aria-hidden="true"
         autoPlay
@@ -61,11 +61,12 @@ export default function About() {
       </video>
       <div
         aria-hidden="true"
-        className="absolute inset-0 z-0 bg-neutral-950/55"
+        className="absolute inset-0 z-0"
       />
       <div className="relative z-10 mx-auto w-full max-w-6xl">
-        <div className="mx-auto mb-8 flex max-w-4xl flex-col items-center justify-center gap-8 text-center sm:mb-10 sm:gap-5">
-          <div className="mb-4 inline-flex items-center gap-3 rounded-full border border-neutral-800 bg-neutral-900/80 px-4 py-2 text-sm text-neutral-200">
+        <div className="mx-auto flex max-w-4xl flex-col items-center justify-center text-center ">
+
+          <div className="mb-[24px] sm:mb-[16px] inline-flex items-center gap-[8px] rounded-full border border-red-800 bg-neutral-900/80 px-[16px] py-[12px] text-sm text-neutral-100 font-medium">
             <SparkleIcon
               size={18}
               weight="fill"
@@ -76,30 +77,33 @@ export default function About() {
             <span>About</span>
           </div>
 
-          <h1 className="flex flex-wrap justify-center gap-x-[0.28em] text-5xl font-bold tracking-tight text-neutral-100 text-pretty sm:text-6xl">
+          <h1 className="flex flex-wrap justify-center gap-x-[12px] text-[52px] sm:text-[80px] font-medium tracking-tighter text-neutral-50 leading-[48px] sm:leading-[64px] md:leading-snug text-balance">
             <BlurText text="Inside" as="span" />
             <BlurText
               text="E-sammelan"
               as="span"
-              className="whitespace-nowrap bg-linear-to-r from-[#8b0000] via-[#c4503f] to-[#fbb08a] bg-clip-text font-fs text-transparent"
+              className="whitespace-nowrap bg-linear-to-r from-[#cc0606] via-[#c4503f] to-[#fbb08a] bg-clip-text font-fs text-transparent"
             />
           </h1>
-          <h1 className="flex w-full flex-col items-center text-xl text-balance">
+
+          <h1 className="mt-[8px] sm:mt-0 mb-[36px] sm:mb-[32px] flex w-full flex-col items-center text-[20px] sm:text-[24px] leading-snug text-balance">
             <BlurText
               text="Where Ideas Meet Opportunity."
               as="span"
-              className="w-full justify-center font-semibold text-neutral-300"
+              className="w-full justify-center font-medium text-neutral-100"
             />
             <BlurText
               text="Bold ideas, spirited competition, immersive experiences, and inspiring voices—all in one unforgettable gathering."
               as="span"
-              className="w-full justify-center text-neutral-400"
+              className="w-full justify-center text-neutral-300"
             />
           </h1>
         </div>
-        <div className="mx-auto mb-6 w-fit rounded-lg bg-neutral-900 px-4 py-2 text-neutral-300 sm:mb-8">
+
+
+        <div className="mx-auto w-fit rounded-[8px] bg-[#d51010b0] mb-[24px] py-[4px] px-[8px] text-neutral-100 text-[16px] sm:text-[20px]">
           <div
-            className="flex flex-row justify-around items-center gap-2 sm:gap-6"
+            className="flex flex-row gap-[4px] justify-around items-center"
             role="group"
             aria-label="Choose an image"
           >
@@ -112,9 +116,9 @@ export default function About() {
                   type="button"
                   aria-pressed={selectedImage === id}
                   onClick={() => setSelectedImage(id)}
-                  className={`rounded-sm px-3 py-1 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red-400 ${
+                  className={`font-medium rounded-[8px] px-[16px] py-[4px] transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red-400 ${
                     selectedImage === id
-                      ? "bg-neutral-800 text-white"
+                      ? "bg-neutral-800/40 text-neutral-100"
                       : "hover:bg-neutral-800/60"
                   }`}
                 >
@@ -124,8 +128,9 @@ export default function About() {
             })}
           </div>
         </div>
+        
         <div className="flex h-full flex-row items-center justify-center">
-          <div className="relative aspect-video w-full max-w-sm overflow-hidden  sm:max-w-2xl">
+          <div className="relative aspect-[1.91/1] rounded-[24px] w-full overflow-hidden max-w-4xl border-b-5 border-red-500">
             <AnimatePresence mode="sync">
               <motion.div
                 key={selectedImage}
@@ -155,7 +160,7 @@ export default function About() {
                   loading="eager"
                 />
                 <div className="absolute inset-x-0 bottom-0 bg-linear-to-t from-neutral-950/95 via-neutral-950/70 to-transparent px-4 pb-4 pt-8 text-left sm:px-6 sm:pb-6 sm:pt-10">
-                  <p className="max-w-xl text-xs leading-relaxed text-neutral-200 sm:text-sm">
+                  <p className="max-w-xl text-sm leading-snug text-neutral-200 sm:text-lg">
                     {activeImage.description}
                   </p>
                 </div>
