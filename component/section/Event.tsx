@@ -16,7 +16,7 @@ const experiences = [
     id: "gaming-arena",
     title: "Gaming Arena",
     description:
-      "Step into the arena and compete against fellow gamers in thrilling challenges. Test your reflexes, sharpen your strategy, and aim for the top of the leaderboard.",
+      "Gaming Arena is a high-energy e-sports battle where skill, strategy and teamwork collide. Compete in BGMI, Valorant and Free Fire through online qualifiers and aim for the live LAN Finals or E-Sammelan.",
     highlight: "Play to win",
     tags: ["Gaming", "Competition"],
     icon: GameControllerIcon,
@@ -33,24 +33,24 @@ const experiences = [
     id: "ignite-case",
     title: "Ignite Case",
     description:
-      "Take on a real-world business challenge and work through the key decisions that shape a company’s success. Build a clear, practical strategy and present your solution to the judges.",
+      "A strategic and entrepreneurial competition where teams tackle real-world challenges. From online to offline rounds, participants test their problem-solving, strategic thinking and communication skills to turn ideas into impactful solutions.",
     highlight: "Think strategically",
     tags: ["Strategy", "Case challenge"],
     icon: StrategyIcon,
     image: "/events/ignitecase.webp",
     imageAlt: "Participants at the E-Sammelan entrepreneurship summit",
     brochureHref:
-      "https://drive.google.com/file/d/1uehy9Hb4N_dKqXRSObnHgRkzvlI2x2S_/view?usp=drive_link",
+      "https://drive.google.com/file/d/1ZjLNwpC_hUpxtDk8ls_cJaN50PdSFeCI/view?usp=drivesdk",
     registration: {
       type: "link" as const,
-      href: "https://unstop.com/competitions/ignitecase-2026-government-college-of-engineering-amravati-maharashtra-1786029?lb=logged_out_user%3Futm_medium%3DShare&utm_source=competitions&utm_campaign=Logged_out_user",
+      href: "https://unstop.com/o/d0wOmRi?lb=s2rmgi9B&utm_medium=Share&utm_source=ecellgco2916&utm_campaign=Competitions",
     },
   },
   {
     id: "startup-expo",
     title: "StartupExpo",
     description:
-      "Bring your startup idea to life and share it with an audience of innovators, mentors, and fellow founders. Pitch your vision, highlight what makes it stand out, and make connections that could help it grow.",
+      "Startup Expo is a platform to showcase innovative ideas and entrepreneurial talent. During E-Sammelan 2026, startups present prototypes, business models and visions to judges, peers and visitors, gaining recognition and feedback.",
     highlight: "Pitch your idea",
     tags: ["Startups", "Pitch"],
     icon: RocketLaunchIcon,
@@ -76,27 +76,35 @@ const experiences = [
     id: "trade-verse",
     title: "Trade Verse",
     description:
-      "Enter a fast-paced trading simulation where every decision can shift your results. Read the market, manage your moves, and put your trading strategy to the test.",
+      "A market simulation where strategy meets uncertainty. Teams navigate auctions, trades and unexpected market shifts, making calculated decisions to build the strongest portfolio and emerge as the ultimate market leaders.",
     highlight: "Trade smart",
     tags: ["Trading", "Market strategy"],
     icon: ChartLineUpIcon,
     image: "/events/tradeverse.webp",
     imageAlt: "Students taking part in an E-Sammelan activity",
-    brochureHref: null,
-    registration: null,
+    brochureHref:
+      "https://drive.google.com/file/d/1yEvM0CrizRqdzkBGihjnUO-bTPr8DU4U/view?usp=drivesdk",
+    registration: {
+      type: "link" as const,
+      href: "https://forms.gle/3GmQQMea52XMaow16",
+    },
   },
   {
     id: "ipl-auction",
     title: "IPL Auction",
     description:
-      "Take the role of a team owner and build a competitive squad through strategic bidding. Balance your budget, assess player value, and assemble the perfect team for the season.",
+      "A fast-paced, strategy-driven event where teams step into the shoes of franchise owners and build their dream squad with limited budgets. With rounds of auctions, puzzles and knowledge quizzes, every bid tests your cricket knowledge and tactical skill.",
     highlight: "Build your team",
     tags: ["Auction", "Team building"],
     icon: GavelIcon,
     image: "/events/iplauction.webp",
     imageAlt: "Students competing in an E-Sammelan event",
-    brochureHref: null,
-    registration: null,
+    brochureHref:
+      "https://drive.google.com/drive/folders/1A_P5Q9qcm4QIyc4R9GXHAPKA_LUnNM9z",
+    registration: {
+      type: "link" as const,
+      href: "https://forms.gle/s6EMD4e4hESckD4n8",
+    },
   },
 ];
 
